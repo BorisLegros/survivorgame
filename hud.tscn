@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dnd3jalm51gka"]
+
+[ext_resource type="Script" uid="uid://7rrfeuhlgu4" path="res://stat_layout.gd" id="1_37p78"]
+
+[node name="HUD" type="CanvasGroup" unique_id=807833063]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2045808879]
+offset_right = 66.0
+offset_bottom = 50.0
+
+[node name="pdvLayout" type="HBoxContainer" parent="VBoxContainer" unique_id=280800416]
+layout_mode = 2
+script = ExtResource("1_37p78")
+
+[node name="label" type="Label" parent="VBoxContainer/pdvLayout" unique_id=701206539]
+layout_mode = 2
+text = "PDV : "
+
+[node name="value" type="Label" parent="VBoxContainer/pdvLayout" unique_id=1028471900]
+layout_mode = 2
+
+[node name="max" type="Label" parent="VBoxContainer/pdvLayout" unique_id=829342072]
+layout_mode = 2
+
+[node name="coinLayout" type="HBoxContainer" parent="VBoxContainer" unique_id=372275603]
+layout_mode = 2
+
+[node name="label" type="Label" parent="VBoxContainer/coinLayout" unique_id=520476546]
+layout_mode = 2
+text = "Coins : "
+
+[node name="value" type="Label" parent="VBoxContainer/coinLayout" unique_id=228867578]
+layout_mode = 2
+
+[node name="max" type="Label" parent="VBoxContainer/coinLayout" unique_id=971012553]
+layout_mode = 2

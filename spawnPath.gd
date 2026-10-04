@@ -21,8 +21,6 @@ func _on_timer_timeout() -> void:
 	add_child(mob)
 	
 	# spawn location
-	spawn_path.progress_ratio = randf()
-	print(spawn_path.global_position)
-	
+	spawn_path.progress_ratio = randf()	
 	mob.position = spawn_path.global_position
 	

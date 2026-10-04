@@ -4,6 +4,7 @@ extends Area2D
 @export var speed : float = 6000
 @export var MAX_HEALTH: int = 1
 @export var current_health: float
+@export var damage: float = 1
 
 var _target : Node
 var _scene : Node2D
@@ -24,9 +25,15 @@ func _process(delta: float) -> void:
 		
 	position += transform.x * speed * delta
 	
-func take_damage(damage: float) -> void:
+func _on_area_entered(area: Area2D) -> void:
+	print("mob enter")
+	if area.has_method("take_mob_damage"):
+		area.take_mob_damage(damage)
+		
+
+func take_weapon_damage(damage: float) -> void:
 	current_health -= damage
-	if (current_health <= 0):
+	if current_health <= 0:
 		current_health = 0
 		died()
 	

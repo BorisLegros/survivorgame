@@ -22,8 +22,8 @@ func _on_duration_timeout() -> void:
 	on_hit()
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.has_method("take_damage"):
-		area.take_damage(damage)
+	if area.has_method("take_weapon_damage"):
+		area.take_weapon_damage(damage)
 		on_hit()
 
 func on_hit() -> void:

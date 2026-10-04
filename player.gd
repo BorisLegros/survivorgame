@@ -4,22 +4,21 @@ extends Area2D
 @export var bullet : PackedScene
 @export var fire_rate : float = 1
 @export var speed : int = 1000
+@export var MAX_HEALTH: int = 10
 
 var _scene : Node2D
 var _current_coin: int = 0
 var _velocity : Vector2
 var _screen_size : Vector2 # Size of the game window.
+var _current_health : float = MAX_HEALTH
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$fireRate.wait_time = fire_rate
 	$fireRate.start() 
 	_scene = get_tree().current_scene
-	_screen_size = get_viewport_rect().size
+	_screen_size = get_viewport_rect().size * 2
 	
-	print(get_viewport_rect())
-	print(get_viewport_rect().size)
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	# rotate
@@ -30,7 +29,7 @@ func _process(delta: float) -> void:
 	position = position.clamp(Vector2.ZERO, _screen_size)
 	
 	# debug
-	print(global_position) 
+	#print(_current_h<ealth) 
 	
 func _unhandled_input(_event: InputEvent) -> void:
 	_velocity = Vector2.ZERO # The player's movement vector.
@@ -54,3 +53,14 @@ func _on_fire_rate_timeout() -> void:
 
 func add_coin(value: int) -> void:
 	_current_coin += value
+	
+func take_mob_damage(value: float) -> void:
+	print("player hit")
+	_current_health -= value
+	
+	if _current_health <= 0:
+			died()
+			
+func died() -> void:
+	queue_free()
+	get_tree().paused = true
