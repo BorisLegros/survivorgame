@@ -18,7 +18,7 @@ func _on_area_entered(area: Area2D) -> void:
 	collected = true
 	
 	if area.has_method("add_coin"):
-		area.add_coin()
+		area.add_coin(value)
 	on_pick()
 	
 

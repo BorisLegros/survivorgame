@@ -23,8 +23,7 @@ func _process(delta: float) -> void:
 		look_at(_target.global_position)
 		
 	position += transform.x * speed * delta
-
-
+	
 func take_damage(damage: float) -> void:
 	current_health -= damage
 	if (current_health <= 0):

@@ -7,7 +7,7 @@
 scale = Vector2(0.5, 0.5)
 
 [node name="Player" parent="." unique_id=688056265 instance=ExtResource("1_38cos")]
-position = Vector2(1088, 798)
+position = Vector2(2210, 76)
 
 [node name="Spawn" parent="." unique_id=886695388 instance=ExtResource("3_fya1x")]
 position = Vector2(4, 90)
