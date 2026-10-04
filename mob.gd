@@ -1,0 +1,40 @@
+# mob script
+extends Area2D
+
+@export var speed : float = 6000
+@export var MAX_HEALTH: int = 1
+@export var current_health: float
+
+var _target : Node
+var _scene : Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	current_health = MAX_HEALTH
+	_target = get_tree().current_scene.find_child("Player")
+	look_at(_target.global_position)
+	_scene = get_tree().current_scene
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if _target: 
+		look_at(_target.global_position)
+		
+	position += transform.x * speed * delta
+
+
+func take_damage(damage: float) -> void:
+	current_health -= damage
+	if (current_health <= 0):
+		current_health = 0
+		died()
+	
+	
+func died() -> void:
+	var coins = preload("res://coin.tscn").instantiate()
+	_scene.add_child(coins)
+	coins.global_position = global_position
+	
+	queue_free()
