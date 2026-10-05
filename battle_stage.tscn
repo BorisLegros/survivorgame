@@ -1,17 +1,15 @@
 [gd_scene format=3 uid="uid://bvfcjl7mgg8e6"]
 
 [ext_resource type="PackedScene" uid="uid://8xrw52ddc2ss" path="res://player.tscn" id="1_38cos"]
-[ext_resource type="PackedScene" uid="uid://dnd3jalm51gka" path="res://hud.tscn" id="3_a6phw"]
+[ext_resource type="Script" uid="uid://c72kfpraaevfq" path="res://battle_stage.gd" id="1_a6phw"]
 [ext_resource type="PackedScene" uid="uid://dfjffjy1yajo7" path="res://spawn_path.tscn" id="3_fya1x"]
 
 [node name="BattleStage" type="Node2D" unique_id=646257613]
 scale = Vector2(0.5, 0.5)
+script = ExtResource("1_a6phw")
 
 [node name="Player" parent="." unique_id=688056265 instance=ExtResource("1_38cos")]
 position = Vector2(2210, 76)
 
 [node name="Spawn" parent="." unique_id=886695388 instance=ExtResource("3_fya1x")]
 position = Vector2(4, 90)
-
-[node name="Control" parent="." unique_id=1812595635 instance=ExtResource("3_a6phw")]
-offset_transform_enabled = true
