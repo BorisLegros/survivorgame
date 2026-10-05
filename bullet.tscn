@@ -16,7 +16,6 @@ script = ExtResource("1_v8qja")
 texture = ExtResource("1_v7oki")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75708368]
-scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("CircleShape2D_fliut")
 
 [node name="Duration" type="Timer" parent="." unique_id=67518338]

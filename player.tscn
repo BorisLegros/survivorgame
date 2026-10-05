@@ -3,30 +3,35 @@
 [ext_resource type="Script" uid="uid://dsgscff6xeoqf" path="res://player.gd" id="1_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://1d1t1rbe5h8q" path="res://icon.svg" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://bm8ljtvkkprgy" path="res://bullet.tscn" id="2_i3pqv"]
-[ext_resource type="PackedScene" uid="uid://dnd3jalm51gka" path="res://hud.tscn" id="4_hqtel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4cx4"]
+size = Vector2(118, 119)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fliut"]
 size = Vector2(121, 121)
 
-[node name="Player" type="Area2D" unique_id=2008337757]
+[node name="Player" type="CharacterBody2D" unique_id=27953989]
 collision_layer = 4
-collision_mask = 15
+collision_mask = 76
 script = ExtResource("1_i3pqv")
 bullet = ExtResource("2_i3pqv")
-fire_rate = 0.3
-metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=553108528]
-rotation = 1.5707964
-texture = ExtResource("1_onrkg")
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1424920075]
+light_mask = 0
+visibility_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=965952942]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_n4cx4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1507313572]
 position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_fliut")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=553108528]
+rotation = 1.5707964
+texture = ExtResource("1_onrkg")
+
 [node name="fireRate" type="Timer" parent="." unique_id=1643526222]
 
-[node name="HUD" parent="." unique_id=807833063 instance=ExtResource("4_hqtel")]
-
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="timeout" from="fireRate" to="." method="_on_fire_rate_timeout"]

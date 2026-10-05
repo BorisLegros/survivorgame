@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dnd3jalm51gka"]
 
 [ext_resource type="Script" uid="uid://7rrfeuhlgu4" path="res://bar_layout.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://dn8rh1j6cv8vo" path="res://scripts/hud_player.gd" id="1_64ctp"]
 
 [node name="HUD" type="CanvasGroup" unique_id=807833063]
+script = ExtResource("1_64ctp")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2045808879]
 offset_right = 66.0
@@ -11,6 +13,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(10, 10)
 
 [node name="pdvLayout" type="HBoxContainer" parent="VBoxContainer" unique_id=280800416]
+unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("1_37p78")
 
@@ -28,6 +31,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 64
 
 [node name="coinLayout" type="HBoxContainer" parent="VBoxContainer" unique_id=1422928197]
+unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("1_37p78")
 
