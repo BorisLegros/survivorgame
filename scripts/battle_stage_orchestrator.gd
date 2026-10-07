@@ -2,8 +2,10 @@ extends Node2D
 
 @export var player_stats : PlayerStats
 
-@onready var _player = $Player
-@onready var _hud = $HUD
+@export var _player: Player
+@export var _hud: HudPlayer
+
+var _is_pause = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,6 +22,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_pressed("Pause"): 
+		_is_pause = !_is_pause
+		get_tree().paused = _is_pause
 
 
 # callback player_died

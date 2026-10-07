@@ -19,7 +19,6 @@ func grab_coin(amount: float):
 	coin_changed.emit(current_coin)
 
 func take_damage(amount: float):
-	print("player hit")
 	current_health -= amount
 	health_changed.emit(current_health)
 	

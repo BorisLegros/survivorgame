@@ -1,3 +1,5 @@
+class_name HudPlayer
+
 extends CanvasGroup
 
 var _stats : PlayerStats

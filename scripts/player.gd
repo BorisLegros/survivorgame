@@ -1,4 +1,5 @@
-# player script
+class_name Player
+
 extends CharacterBody2D
 
 
@@ -24,7 +25,7 @@ func _ready() -> void:
 	# scene settings
 	_scene = get_tree().current_scene
 	_screen_size = get_viewport_rect().size * 2
-	
+	motion_mode = MOTION_MODE_FLOATING  # vue du dessus
 	
 # lancement du jeu
 func play():
@@ -37,15 +38,11 @@ func _physics_process(delta: float) -> void:
 	
 	# move
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	
-	print(direction)
 	velocity = direction * _stats.speed
 	
 	move_and_slide()
 	position = position.clamp(Vector2.ZERO, _screen_size)
 	
-	# debug
-	#print(_current_h<ealth) 
 	
 func _on_fire_rate_timeout() -> void:
 	var hot = bullet.instantiate()
@@ -53,8 +50,10 @@ func _on_fire_rate_timeout() -> void:
 	hot.global_position = global_position
 	hot.global_rotation = global_rotation
 	
+	
 func add_coin(amount: float):
 	_stats.grab_coin(amount)
+	
 	
 func take_mob_damage(amount: float) -> void:
 	print("DAMMMMAMGE")
