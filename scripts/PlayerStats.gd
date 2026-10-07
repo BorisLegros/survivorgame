@@ -1,7 +1,7 @@
 class_name PlayerStats
 extends Resource
 
-signal health_changed(current	)
+signal health_changed(current)
 signal coin_changed(current)
 signal player_died()
 

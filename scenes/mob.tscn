@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c33p1th66jnxx"]
+
+[ext_resource type="Script" uid="uid://huwckgca7k53" path="res://scripts/mob.gd" id="1_bsing"]
+[ext_resource type="Texture2D" uid="uid://dp6oi6tvk0hx6" path="res://asset/mob_unity.png" id="2_d4cuo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfba5"]
+size = Vector2(407, 410)
+
+[node name="Mob" type="Area2D" unique_id=189880549]
+scale = Vector2(0.2, 0.2)
+collision_mask = 5
+script = ExtResource("1_bsing")
+speed = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1909058548]
+texture = ExtResource("2_d4cuo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=799910013]
+shape = SubResource("RectangleShape2D_jfba5")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
