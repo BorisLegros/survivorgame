@@ -52,3 +52,6 @@ func initiate_with_max(label: String, value: float, max: float, separator: Strin
 	 
 func on_value_changed(value: float) -> void:
 	_value = value
+
+func on_max_changed(value: float) -> void:
+	_max = value

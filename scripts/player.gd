@@ -1,12 +1,10 @@
 class_name Player
-
 extends CharacterBody2D
 
 
 @export var bullet : PackedScene
 
 var _scene : Node2D
-var _move_intent : Vector2
 var _screen_size : Vector2 # Size of the game window.	
 var _stats : PlayerStats
 
@@ -17,7 +15,8 @@ func setup(stats: PlayerStats)-> void:
 	_stats = stats
 	
 	# game play settings
-	_fire_rate_timer.wait_time = _stats.fire_rate
+	_fire_rate_timer.wait_time = 1/_stats.fire_rate
+	_stats.fire_rate_changed.connect(func(v): _fire_rate_timer.wait_time = 1/v)
 	
 	
 # Called when the node enters the scene tree for the first time.

@@ -4,6 +4,7 @@ extends Node2D
 
 @export var _player: Player
 @export var _hud: HudPlayer
+@export var _shop: Shop
 
 var _is_pause = false
 
@@ -12,6 +13,7 @@ func _ready() -> void:
 	# setup Nodes
 	_hud.setup(player_stats)
 	_player.setup(player_stats)
+	_shop.setup(player_stats)
 	
 	# signal
 	player_stats.player_died.connect(_on_player_died)

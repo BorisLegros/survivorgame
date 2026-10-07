@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://470x8eq76f0c"]
+
+[ext_resource type="Script" uid="uid://4dgc066rb1fv" path="res://scenes/shop.gd" id="1_lx5au"]
+
+[node name="Shop" type="CanvasGroup" unique_id=209261827]
+script = ExtResource("1_lx5au")
+
+[node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=1509436155]
+offset_left = 320.0
+offset_top = 169.0
+offset_right = 698.0
+offset_bottom = 335.0
+alignment = 1
+
+[node name="pdvCard" type="Button" parent="VBoxContainer" unique_id=980700313]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+1 PDV"
+
+[node name="rateCard" type="Button" parent="VBoxContainer" unique_id=799961038]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+1% Tire"
+
+[node name="speedCard" type="Button" parent="VBoxContainer" unique_id=1776352911]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+1 MOUVEMENT"
+
+[connection signal="button_up" from="VBoxContainer/pdvCard" to="." method="_on_pdv_card_button_up"]
+[connection signal="pressed" from="VBoxContainer/pdvCard" to="." method="_on_pdv_card_pressed"]
+[connection signal="pressed" from="VBoxContainer/rateCard" to="." method="_on_rate_card_pressed"]
+[connection signal="pressed" from="VBoxContainer/speedCard" to="." method="_on_speed_card_pressed"]

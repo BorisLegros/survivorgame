@@ -2,25 +2,56 @@ class_name PlayerStats
 extends Resource
 
 signal health_changed(current)
+signal max_health_changed(current)
 signal coin_changed(current)
+signal fire_rate_changed(current)
+signal speed_changed(current)
 signal player_died()
 
-@export var fire_rate : float = 1
-@export var speed : int = 1000
-@export var max_health: int = 10
-@export var INITIAL_COIN: int = 0
+@export var FIRE_RATE : float = 1
+@export var SPEED : int = 400
+@export var MAX_HEALTH: int = 10
+@export var INITIAL_COIN: int = 50
 
-var current_health: float = max_health
-var current_coin: float = INITIAL_COIN
+var current_health: float = MAX_HEALTH:
+	set(new_helath):
+		current_health = new_helath
+		health_changed.emit(new_helath)
+		
+var current_max_health: int = MAX_HEALTH:
+	set(new_max_helath):
+		current_max_health = new_max_helath
+		max_health_changed.emit(new_max_helath)
 
+var current_coin: int = INITIAL_COIN:
+	set(new_coin):
+		current_coin = new_coin
+		coin_changed.emit(new_coin)
+	
+		
+var fire_rate: float = FIRE_RATE:
+	set(new_fire_rate):
+		fire_rate = new_fire_rate
+		fire_rate_changed.emit(new_fire_rate)
+		
+var speed: float = SPEED:
+	set(new_speed):
+		speed = new_speed
+		speed_changed.emit(new_speed)
 
-func grab_coin(amount: float):
+func grab_coin(amount: int):
 	current_coin += amount
-	coin_changed.emit(current_coin)
+	
+	
+func spend_coin(amount: int) -> bool: 
+	if current_coin < amount: 
+		return false
+	
+	current_coin -= amount
+	return true
 
 func take_damage(amount: float):
 	current_health -= amount
-	health_changed.emit(current_health)
 	
 	if current_health <= 0:
 		player_died.emit()
