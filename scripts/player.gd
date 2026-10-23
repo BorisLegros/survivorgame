@@ -4,14 +4,18 @@ extends CharacterBody2D
 
 @export var bullet : PackedScene
 
+
 var _scene : Node2D
 var _screen_size : Vector2 # Size of the game window.	
 var _stats : PlayerStats
 
 @onready var _fire_rate_timer := $fireRate
 
+
 # init des stats
 func setup(stats: PlayerStats)-> void:
+	print("coucou")
+	print(stats)
 	_stats = stats
 	
 	# game play settings
