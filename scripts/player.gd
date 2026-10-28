@@ -3,25 +3,21 @@ extends CharacterBody2D
 
 
 @export var bullet : PackedScene
-
+@export var weapon : Weapon
 
 var _scene : Node2D
 var _screen_size : Vector2 # Size of the game window.	
 var _stats : PlayerStats
 
-@onready var _fire_rate_timer := $fireRate
-
 
 # init des stats
 func setup(stats: PlayerStats)-> void:
-	print("coucou")
-	print(stats)
+
 	_stats = stats
-	
-	# game play settings
-	_fire_rate_timer.wait_time = 1/_stats.fire_rate
-	_stats.fire_rate_changed.connect(func(v): _fire_rate_timer.wait_time = 1/v)
-	
+
+	weapon.setup(_stats)
+	print(_stats)
+	print(stats)
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +28,8 @@ func _ready() -> void:
 	
 # lancement du jeu
 func play():
-		_fire_rate_timer.start() 
+	weapon.play()
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -44,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	velocity = direction * _stats.speed
 	
 	move_and_slide()
-	position = position.clamp(Vector2.ZERO, _screen_size)
+	position = position.clamp(Vector2.ZERO, _screen_size/2)
 	
 	
 func _on_fire_rate_timeout() -> void:

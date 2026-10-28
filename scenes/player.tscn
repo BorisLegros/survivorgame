@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dsgscff6xeoqf" path="res://scripts/player.gd" id="1_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://bm8ljtvkkprgy" path="res://scenes/bullet.tscn" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://1d1t1rbe5h8q" path="res://icon.svg" id="3_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://cgucat1ipwcdw" path="res://scenes/weapon.tscn" id="4_dqkch"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n4cx4"]
 size = Vector2(118, 119)
@@ -10,11 +11,12 @@ size = Vector2(118, 119)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fliut"]
 size = Vector2(121, 121)
 
-[node name="Player" type="CharacterBody2D" unique_id=27953989]
+[node name="Player" type="CharacterBody2D" unique_id=27953989 node_paths=PackedStringArray("weapon")]
 collision_layer = 4
 collision_mask = 76
 script = ExtResource("1_qhqgy")
 bullet = ExtResource("2_dqkch")
+weapon = NodePath("weapon")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1424920075]
 light_mask = 0
@@ -34,6 +36,6 @@ shape = SubResource("RectangleShape2D_fliut")
 rotation = 1.5707964
 texture = ExtResource("3_qlg0r")
 
-[node name="fireRate" type="Timer" parent="." unique_id=1643526222]
-
-[connection signal="timeout" from="fireRate" to="." method="_on_fire_rate_timeout"]
+[node name="weapon" parent="." unique_id=1082223263 instance=ExtResource("4_dqkch")]
+position = Vector2(135, 0)
+scale = Vector2(0.1, 0.1)
