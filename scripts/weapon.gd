@@ -13,7 +13,6 @@ var _stats : PlayerStats
 func setup(stats: PlayerStats)-> void:
 
 	_stats = stats
-	print("coucou")
 	
 	# game play settings
 	_fire_rate_timer.wait_time = 1/_stats.fire_rate

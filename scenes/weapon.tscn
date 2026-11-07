@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgucat1ipwcdw"]
 
 [ext_resource type="Texture2D" uid="uid://c6ybqhh3yuc4l" path="res://asset/pngaaa.com-1002274.png" id="1_bmw2d"]
-[ext_resource type="Script" uid="uid://b8tkutyok0d1a" path="res://scenes/weapon.gd" id="1_uxn4k"]
+[ext_resource type="Script" uid="uid://b8tkutyok0d1a" path="res://scripts/weapon.gd" id="1_uxn4k"]
 [ext_resource type="PackedScene" uid="uid://bm8ljtvkkprgy" path="res://scenes/bullet.tscn" id="2_bmw2d"]
 
 [node name="weapon" type="Sprite2D" unique_id=564931687]

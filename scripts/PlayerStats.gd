@@ -12,6 +12,7 @@ signal player_died()
 @export var SPEED : int = 400
 @export var MAX_HEALTH: int = 10
 @export var INITIAL_COIN: int = 50
+@export var ITEM_IN_SHOP: int = 3
 
 var current_health: float = MAX_HEALTH:
 	set(new_helath):
@@ -38,6 +39,14 @@ var speed: float = SPEED:
 	set(new_speed):
 		speed = new_speed
 		speed_changed.emit(new_speed)
+
+var item_in_shop: int = ITEM_IN_SHOP:
+	set(new_item_number):
+		item_in_shop = new_item_number
+
+
+
+
 
 func grab_coin(amount: int):
 	current_coin += amount
