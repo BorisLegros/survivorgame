@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bm8ljtvkkprgy"]
 
 [ext_resource type="Texture2D" uid="uid://c6ybqhh3yuc4l" path="res://asset/pngaaa.com-1002274.png" id="1_v7oki"]
-[ext_resource type="Script" uid="uid://beon7uay6pbid" path="res://scripts/bullet.gd" id="1_v8qja"]
+[ext_resource type="Script" uid="uid://beon7uay6pbid" path="res://scripts/player/bullet.gd" id="1_v8qja"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fliut"]
 radius = 233.2381

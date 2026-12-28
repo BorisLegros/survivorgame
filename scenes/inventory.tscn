@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d0ghu5xldbu8u"]
+
+[ext_resource type="Script" uid="uid://ehkl0rbk4h27" path="res://scripts/inventory/inventoryNode.gd" id="1_qw0r6"]
+
+[node name="Inventory" type="CanvasGroup" unique_id=550161651]
+script = ExtResource("1_qw0r6")
+
+[node name="inventoryGrid" type="GridContainer" parent="." unique_id=571649396]
+unique_name_in_owner = true
+offset_left = 196.0
+offset_top = 523.0
+offset_right = 864.0
+offset_bottom = 594.0
+columns = 3

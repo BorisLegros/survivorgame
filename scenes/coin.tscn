@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpb46q4uy18a2"]
 
-[ext_resource type="Script" uid="uid://biqr702b3yjns" path="res://scripts/coin.gd" id="1_i64fm"]
+[ext_resource type="Script" uid="uid://biqr702b3yjns" path="res://scripts/player/coin.gd" id="1_i64fm"]
 [ext_resource type="Texture2D" uid="uid://bfamtum7hg0sh" path="res://asset/basic_mob.png" id="2_11l1o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fliut"]

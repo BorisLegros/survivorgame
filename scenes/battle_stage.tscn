@@ -2,23 +2,31 @@
 
 [ext_resource type="PackedScene" uid="uid://8xrw52ddc2ss" path="res://scenes/player.tscn" id="1_38cos"]
 [ext_resource type="Script" uid="uid://c3ktn4nd7vd3j" path="res://scripts/battle_stage_orchestrator.gd" id="1_a6phw"]
-[ext_resource type="Script" uid="uid://bshplj1qh00h1" path="res://scripts/PlayerStats.gd" id="2_bixy7"]
+[ext_resource type="Script" uid="uid://bshplj1qh00h1" path="res://scripts/player/PlayerStats.gd" id="2_3b0mb"]
 [ext_resource type="PackedScene" uid="uid://dfjffjy1yajo7" path="res://scenes/spawn_path.tscn" id="3_fya1x"]
+[ext_resource type="Script" uid="uid://b2v0ihxsu3dmm" path="res://scripts/player/PlayerInventory.gd" id="3_x4vc4"]
 [ext_resource type="PackedScene" uid="uid://dnd3jalm51gka" path="res://scenes/hud.tscn" id="4_bixy7"]
 [ext_resource type="PackedScene" uid="uid://470x8eq76f0c" path="res://scenes/shop.tscn" id="6_s1lp1"]
+[ext_resource type="PackedScene" uid="uid://d0ghu5xldbu8u" path="res://scenes/inventory.tscn" id="8_x4vc4"]
 
-[sub_resource type="Resource" id="Resource_aro66"]
-script = ExtResource("2_bixy7")
+[sub_resource type="Resource" id="Resource_84x8p"]
+script = ExtResource("2_3b0mb")
 metadata/_custom_type_script = "uid://bshplj1qh00h1"
 
-[node name="BattleStage" type="Node2D" unique_id=646257613 node_paths=PackedStringArray("_player", "_hud", "_shop")]
+[sub_resource type="Resource" id="Resource_sy40k"]
+script = ExtResource("3_x4vc4")
+metadata/_custom_type_script = "uid://b2v0ihxsu3dmm"
+
+[node name="BattleStage" type="Node2D" unique_id=646257613 node_paths=PackedStringArray("_player", "_hud", "_shop", "_inventory")]
 process_mode = 3
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_a6phw")
-player_stats = SubResource("Resource_aro66")
+player_stats = SubResource("Resource_84x8p")
+player_inventory = SubResource("Resource_sy40k")
 _player = NodePath("PlayScenes/Player")
 _hud = NodePath("PlayScenes/HUD")
 _shop = NodePath("PauseScenes/Shop")
+_inventory = NodePath("PauseScenes/Inventory")
 
 [node name="PlayScenes" type="Node" parent="." unique_id=211666194]
 process_mode = 1
@@ -38,3 +46,5 @@ scale = Vector2(0.5, 0.5)
 process_mode = 2
 
 [node name="Shop" parent="PauseScenes" unique_id=209261827 instance=ExtResource("6_s1lp1")]
+
+[node name="Inventory" parent="PauseScenes" unique_id=550161651 instance=ExtResource("8_x4vc4")]

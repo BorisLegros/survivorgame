@@ -26,7 +26,7 @@ var current_max_health: int = MAX_HEALTH:
 
 var current_coin: int = INITIAL_COIN:
 	set(new_coin):
-		current_coin = new_coin
+		current_coin = new_coin	
 		coin_changed.emit(new_coin)
 	
 		
@@ -47,13 +47,15 @@ var item_in_shop: int = ITEM_IN_SHOP:
 
 
 
+func improve_stat(target: String, value: float):
+	set(target, get(target) + value)
 
 func grab_coin(amount: int):
 	current_coin += amount
 	
-	
 func spend_coin(amount: int) -> bool: 
-	if current_coin < amount: 
+	if current_coin < amount:
+		print("not enough coin")
 		return false
 	
 	current_coin -= amount

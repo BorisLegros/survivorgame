@@ -5,18 +5,17 @@ extends Sprite2D
 @export var bullet : PackedScene
 
 var _scene : Node2D
-var _stats : PlayerStats
 @onready var _fire_rate_timer := $fireRate
 			
 
 # init des stats
 func setup(stats: PlayerStats)-> void:
 
-	_stats = stats
+	#_stats = stats
 	
 	# game play settings
-	_fire_rate_timer.wait_time = 1/_stats.fire_rate
-	_stats.fire_rate_changed.connect(func(v): _fire_rate_timer.wait_time = 1/v)
+	_fire_rate_timer.wait_time = 1/stats.fire_rate
+	stats.fire_rate_changed.connect(func(v): _fire_rate_timer.wait_time = 1/v)
 	
 	
 	

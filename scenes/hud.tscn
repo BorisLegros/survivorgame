@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dnd3jalm51gka"]
 
-[ext_resource type="Script" uid="uid://7rrfeuhlgu4" path="res://scripts/bar_layout.gd" id="1_37p78"]
-[ext_resource type="Script" uid="uid://dn8rh1j6cv8vo" path="res://scripts/hud_player.gd" id="1_64ctp"]
+[ext_resource type="Script" uid="uid://7rrfeuhlgu4" path="res://scripts/interface/bar_layout.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://dn8rh1j6cv8vo" path="res://scripts/interface/hud_player.gd" id="1_64ctp"]
 
 [node name="HUD" type="CanvasGroup" unique_id=807833063]
 process_mode = 1

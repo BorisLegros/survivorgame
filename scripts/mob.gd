@@ -30,8 +30,8 @@ func _on_area_entered(area: Area2D) -> void:
 		area.get_parent().take_mob_damage(damage)
 		
 
-func take_weapon_damage(damage: float) -> void:
-	current_health -= damage
+func take_weapon_damage(amount: float) -> void:
+	current_health -= amount
 	if current_health <= 0:
 		current_health = 0
 		died()
