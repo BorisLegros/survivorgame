@@ -1,10 +1,4 @@
-res://scenes/battle_stage.tscn
-res://scripts/player/inventory/inventoryNode.gd
-res://scenes/inventory.tscn
-res://scripts/battle_stage_orchestrator.gd
-res://scripts/player/PlayerInventory.gd
-res://scenes/hud.tscn
-res://scripts/mob.gd
 res://scripts/shop/shopNode.gd
-res://scenes/weapon.tscn
+res://scenes/shop.tscn
 res://scripts/inventory/inventoryNode.gd
+res://scripts/player/PlayerStats.gd

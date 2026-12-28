@@ -11,7 +11,7 @@ signal player_died()
 @export var FIRE_RATE : float = 1
 @export var SPEED : int = 400
 @export var MAX_HEALTH: int = 10
-@export var INITIAL_COIN: int = 50
+@export var INITIAL_COIN: int = 100
 @export var ITEM_IN_SHOP: int = 3
 
 var current_health: float = MAX_HEALTH:

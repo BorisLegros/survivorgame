@@ -53,7 +53,7 @@ func refresh_grid() -> void:
 func init_button(item: StackItem)->Button:
 	var rtn := Button.new()
 	
-	rtn.text = item.label
+	rtn.text = "%s\n(x%s)" % [item.label, item.stack] if item.stack > 1 else item.label
 	rtn.custom_minimum_size = btn_size
 	#rtn.pressed.connect(func(): _on_shop_item_pressed(item))
 	_grid_container.add_child(rtn)

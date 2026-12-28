@@ -62,11 +62,11 @@ func refreshShop() -> void:
 				
 		item = _items[i]
 		btn = Button.new()
-		btn.text = item.label
+		btn.text = "%s\n(%s)" % [item.label, item.cost]
 		btn.pressed.connect(_on_shop_item_pressed.bind(item))
 		_itemContainer.add_child(btn)
-			
-	
+
+
 func _on_shop_item_pressed(item: ShopItem)->bool:
 	if item is StatItem:
 		return buy_stat_item(item)
