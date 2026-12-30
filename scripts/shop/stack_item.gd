@@ -1,8 +1,8 @@
 class_name StackItem
 extends ShopItem 
 
-var id: StringName
-var stack: int
+@export var id: StringName
+@export var stack: int
 
 func _init(label_: String = "", cost_: int = 0, how_many_: int = 0, id_: String = "empty"): 
 	label = label_

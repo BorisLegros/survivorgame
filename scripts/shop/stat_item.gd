@@ -1,8 +1,8 @@
 class_name StatItem
 extends ShopItem
 
-var target: String
-var value: int
+@export var target: String
+@export var value: int
 
 func _init(label_: String = "", cost_: int = 0, target_: String = "", value_: int = 0): 
 	label = label_

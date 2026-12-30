@@ -2,5 +2,5 @@
 class_name ShopItem
 extends Resource
 
-var label: String
-var cost: int
+@export var label: String
+@export var cost: int

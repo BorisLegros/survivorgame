@@ -35,6 +35,8 @@ func add_item(item: StackItem):
 	if _inventory.has(item.id):
 		_inventory[item.id].stack += item.stack
 	else:
-		_inventory[item.id] = item
+		var ee = item.duplicate()
+		var dd = item.duplicate(true)
+		_inventory[item.id] = item.duplicate()
 	
 	item_added.emit(item)

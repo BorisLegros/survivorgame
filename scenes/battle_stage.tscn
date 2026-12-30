@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://470x8eq76f0c" path="res://scenes/shop.tscn" id="6_s1lp1"]
 [ext_resource type="PackedScene" uid="uid://d0ghu5xldbu8u" path="res://scenes/inventory.tscn" id="8_x4vc4"]
 
-[sub_resource type="Resource" id="Resource_84x8p"]
+[sub_resource type="Resource" id="Resource_oo0fn"]
 script = ExtResource("2_3b0mb")
 metadata/_custom_type_script = "uid://bshplj1qh00h1"
 
@@ -21,7 +21,7 @@ metadata/_custom_type_script = "uid://b2v0ihxsu3dmm"
 process_mode = 3
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_a6phw")
-player_stats = SubResource("Resource_84x8p")
+player_stats = SubResource("Resource_oo0fn")
 player_inventory = SubResource("Resource_sy40k")
 _player = NodePath("PlayScenes/Player")
 _hud = NodePath("PlayScenes/HUD")

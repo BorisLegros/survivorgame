@@ -12,7 +12,7 @@ signal xp_changed(current, old)
 @export var FIRE_RATE : float = 1
 @export var SPEED : int = 400
 @export var MAX_HEALTH: int = 10
-@export var INITIAL_COIN: int = 100
+@export var INITIAL_COIN: int = 1000
 @export var ITEM_IN_SHOP: int = 3
 @export var XP_AMOUNT: int = 0 
 
