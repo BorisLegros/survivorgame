@@ -50,8 +50,8 @@ func initiate_with_max(label: String, value: float, max: float, separator: Strin
 	_max = max
 	_separator = separator
 	 
-func on_value_changed(value: float) -> void:
-	_value = value
+func on_value_changed(value_: float, old_: float) -> void:
+	_value = value_
 
-func on_max_changed(value: float) -> void:
-	_max = value
+func on_max_changed(value_: float, old_: float) -> void:
+	_max = value_

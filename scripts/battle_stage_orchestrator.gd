@@ -3,7 +3,7 @@ extends Node2D
 @export var player_stats : PlayerStats
 @export var player_inventory : PlayerInventory
 
-@export var _player: Player
+@export var _player: PlayerNode
 @export var _hud: HudPlayer
 @export var _shop: ShopNode
 @export var _inventory: InventoryNode

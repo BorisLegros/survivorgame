@@ -1,4 +1,5 @@
-res://scripts/shop/shopNode.gd
-res://scenes/shop.tscn
-res://scripts/inventory/inventoryNode.gd
-res://scripts/player/PlayerStats.gd
+res://scenes/battle_stage.tscn
+res://scripts/interface/bar_layout.gd
+res://scripts/player/player_inventory.gd
+res://scripts/player/player_stats.gd
+res://scenes/hud.tscn
