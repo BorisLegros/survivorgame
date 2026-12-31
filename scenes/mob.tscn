@@ -8,7 +8,7 @@ size = Vector2(407, 410)
 
 [node name="Mob" type="Area2D" unique_id=189880549]
 scale = Vector2(0.2, 0.2)
-collision_mask = 5
+collision_mask = 32
 script = ExtResource("1_bsing")
 speed = 200.0
 

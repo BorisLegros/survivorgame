@@ -67,6 +67,7 @@ Menu={
 2d_render/layer_5="Mob_solid"
 2d_render/layer_6="Mob_hitbox"
 2d_render/layer_7="Mob_hurtbox"
+2d_render/layer_8="Player_pickup_range"
 2d_physics/layer_1="Mob_solid"
 2d_physics/layer_2="Bullet"
 2d_physics/layer_3="Player_solid"
@@ -74,6 +75,7 @@ Menu={
 2d_physics/layer_5="coin"
 2d_physics/layer_6="Player_hurtbox"
 2d_physics/layer_7="Mob_hitbox"
+2d_physics/layer_8="player_pickup"
 
 [physics]
 

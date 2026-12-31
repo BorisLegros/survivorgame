@@ -8,7 +8,8 @@ signal coin_changed(current, old)
 signal fire_rate_changed(current, old)
 signal speed_changed(current, old)
 signal xp_changed(current, old)
-signal lvl_changed(current, old)
+signal lvl_changed(current, next_level_xp_amount)
+signal pickup_range_changed(current, old)
 
 @export var FIRE_RATE : float = 1
 @export var SPEED : int = 400
@@ -17,6 +18,7 @@ signal lvl_changed(current, old)
 @export var ITEM_IN_SHOP: int = 3
 @export var XP_AMOUNT: int = 0
 @export var LEVEL: int = 0
+@export var PICKUP_RANGE: int = 8
 
 var current_health: float = MAX_HEALTH:
 	set(new_):
@@ -58,6 +60,15 @@ var current_lvl: int = LEVEL:
 	set(new_):
 		current_lvl = new_
 		lvl_changed.emit(new_, get_next_level_total_xp_amount())
+
+var current_pickup_range: float = PICKUP_RANGE:
+	set(new_):
+		pickup_range_changed.emit(new_, current_pickup_range)
+		current_pickup_range = new_
+		
+
+
+
 
 
 func improve_stat(target: String, value: float):

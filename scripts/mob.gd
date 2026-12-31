@@ -28,6 +28,7 @@ func _process(delta: float) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area.get_parent().has_method("take_mob_damage"):
 		area.get_parent().take_mob_damage(damage)
+		queue_free()
 		
 
 func take_weapon_damage(amount: float) -> void:

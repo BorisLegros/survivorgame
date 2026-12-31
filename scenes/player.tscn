@@ -5,11 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://1d1t1rbe5h8q" path="res://icon.svg" id="3_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://cgucat1ipwcdw" path="res://scenes/weapon.tscn" id="4_dqkch"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fliut"]
+size = Vector2(121, 121)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n4cx4"]
 size = Vector2(118, 119)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fliut"]
-size = Vector2(121, 121)
+[sub_resource type="CircleShape2D" id="CircleShape2D_fliut"]
 
 [node name="Player" type="CharacterBody2D" unique_id=27953989 node_paths=PackedStringArray("weapon")]
 collision_layer = 4
@@ -18,23 +20,31 @@ script = ExtResource("1_qhqgy")
 bullet = ExtResource("2_dqkch")
 weapon = NodePath("weapon")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=553108528]
+rotation = 1.5707964
+texture = ExtResource("3_qlg0r")
+
+[node name="PhysicCollision" type="CollisionShape2D" parent="." unique_id=1507313572]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_fliut")
+
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1424920075]
 light_mask = 0
 visibility_layer = 0
-collision_layer = 4
-collision_mask = 9
+collision_layer = 32
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=965952942]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_n4cx4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1507313572]
-position = Vector2(-0.5, -0.5)
-shape = SubResource("RectangleShape2D_fliut")
+[node name="PickupBox" type="Area2D" parent="." unique_id=1529044379]
+scale = Vector2(10, 10)
+collision_layer = 128
+collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=553108528]
-rotation = 1.5707964
-texture = ExtResource("3_qlg0r")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupBox" unique_id=646344921]
+shape = SubResource("CircleShape2D_fliut")
 
 [node name="weapon" parent="." unique_id=1082223263 instance=ExtResource("4_dqkch")]
 position = Vector2(135, 0)
