@@ -62,7 +62,8 @@ func refreshShop() -> void:
 				
 		item = _items[i]
 		btn = Button.new()
-		btn.text = "%s\n(%s)" % [item.label, item.cost]
+		var text = "%s (x%s)\n(%s)" % [item.label, item.stack, item.cost] if item is StackItem else "%s\n(%s)" % [item.label, item.cost]
+		btn.text = text #"%s\n(%s)" % [item.label, item.cost]
 		btn.pressed.connect(_on_shop_item_pressed.bind(item))
 		_itemContainer.add_child(btn)
 

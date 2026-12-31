@@ -1,8 +1,1 @@
-res://scenes/battle_stage.tscn
-res://scripts/interface/bar_layout.gd
-res://scripts/player/player_inventory.gd
-res://scripts/player/player_stats.gd
-res://scenes/hud.tscn
-res://scripts/shop/shop_item.gd
-res://scripts/shop/stack_item.gd
-res://scripts/shop/stat_item.gd
+res://scripts/shop/shopNode.gd
