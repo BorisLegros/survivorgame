@@ -1,7 +1,0 @@
-res://scripts/shop/shopNode.gd
-res://scenes/player.tscn
-res://scripts/player/player_stats.gd
-res://scripts/battle_stage_orchestrator.gd
-res://scenes/hud.tscn
-res://scripts/interface/bar_layout.gd
-res://scripts/interface/hud_player.gd
