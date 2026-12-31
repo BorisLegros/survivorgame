@@ -18,6 +18,8 @@ func setup(stats: PlayerStats, inventory: PlayerInventory)-> void:
 	_items.append(StatItem.new("+1 PDV", 2, "current_max_health", 1))
 	_items.append(StatItem.new("+1% TIRE", 1, "fire_rate", 1))
 	_items.append(StatItem.new("+1 VITESSE", 1, "speed", 1))
+	_items.append(StatItem.new("+1 RANGE", 1, "current_pickup_range", 1))
+	
 	_items.append(StackItem.new("Lanceur", 10, 1, "gun_in"))
 	_items.append(StackItem.new("Canon", 15, 1, "gun_out"))
 	_items.append(StackItem.new("Rail", 20, 4, "rail"))

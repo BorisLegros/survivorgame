@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 	
 	
 func _on_duration_timeout() -> void:
-	on_hit()
+	queue_free()
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.has_method("take_weapon_damage"):

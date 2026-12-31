@@ -9,6 +9,7 @@ var _scene : Node2D
 var _screen_size : Vector2 # Size of the game window.	
 var _stats : PlayerStats
 
+@onready var pickup_range := $PickupBox
 
 # init des stats
 func setup(stats: PlayerStats)-> void:
@@ -16,8 +17,11 @@ func setup(stats: PlayerStats)-> void:
 	_stats = stats
 
 	weapon.setup(_stats)
-	print(_stats)
-	print(stats)
+	
+	pickup_range.scale = Vector2.ONE * _stats.current_pickup_range
+	_stats.pickup_range_changed.connect(_on_pickup_range_change)
+	
+
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -58,3 +62,7 @@ func add_coin(amount: float):
 func take_mob_damage(amount: float) -> void:
 	print("DAMMMMAMGE")
 	_stats.take_damage(amount)
+	
+func _on_pickup_range_change(new_: float, old_: float):
+	pickup_range.scale = Vector2.ONE * new_
+	print("range : ", new_)
