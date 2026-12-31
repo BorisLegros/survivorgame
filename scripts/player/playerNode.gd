@@ -6,7 +6,7 @@ extends CharacterBody2D
 @export var weapon : Weapon
 
 var _scene : Node2D
-var _screen_size : Vector2 # Size of the game window.	
+var _screen_size : Vector2 # Size of the game window.
 var _stats : PlayerStats
 
 @onready var pickup_range := $PickupBox
