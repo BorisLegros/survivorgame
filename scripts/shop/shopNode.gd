@@ -38,6 +38,7 @@ func _notification(what: int) -> void:
 			print("shop closed")
 			for n in _itemContainer.get_children():
 				_itemContainer.remove_child(n)
+				n.queue_free()
 
 		NOTIFICATION_UNPAUSED:
 			# recu lorsque le jeu se met en pause

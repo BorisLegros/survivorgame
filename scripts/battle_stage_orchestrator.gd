@@ -12,6 +12,10 @@ var _is_pause = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# copie des ressources pour repartir de zéro à chaque partie
+	player_stats = player_stats.duplicate()
+	player_inventory = player_inventory.duplicate()
+	
 	# setup Nodes
 	_hud.setup(player_stats)
 	_player.setup(player_stats)
@@ -31,9 +35,19 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("Menu"):
+		_back_to_menu()
+		return
+	
 	if Input.is_action_pressed("Pause"): 
 		_is_pause = !_is_pause
 		get_tree().paused = _is_pause
+
+
+# retour au menu principal
+func _back_to_menu() -> void:
+	get_tree().paused = false # la partie peut être en pause (shop, mort du joueur)
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 
 # callback player_died
