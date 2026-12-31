@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ir5ofb1ma72k"]
+
+[ext_resource type="Script" uid="uid://jonnnd6v6eu8" path="res://scripts/interface/main_menu.gd" id="1_m4nqe"]
+[ext_resource type="PackedScene" uid="uid://bvfcjl7mgg8e6" path="res://scenes/battle_stage.tscn" id="2_t8wxr"]
+[ext_resource type="PackedScene" uid="uid://dhv2sk0fgfhgd" path="res://scenes/bullet_generator.tscn" id="3_h5cjy"]
+
+[node name="MainMenu" type="Control" unique_id=1670475989]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4nqe")
+battle_stage_scene = ExtResource("2_t8wxr")
+bullet_generator_scene = ExtResource("3_h5cjy")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2123172032]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="menuContainer" type="VBoxContainer" parent="CenterContainer" unique_id=575953039]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="survivorButton" type="Button" parent="CenterContainer/menuContainer" unique_id=876911364]
+custom_minimum_size = Vector2(320, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Survivor"
+
+[node name="bulletGeneratorButton" type="Button" parent="CenterContainer/menuContainer" unique_id=393183879]
+custom_minimum_size = Vector2(320, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Bullet generator"
+
+[connection signal="pressed" from="CenterContainer/menuContainer/survivorButton" to="." method="_on_survivor_button_pressed"]
+[connection signal="pressed" from="CenterContainer/menuContainer/bulletGeneratorButton" to="." method="_on_bullet_generator_button_pressed"]

@@ -36,6 +36,7 @@ func _notification(what: int) -> void:
 func clear_grid(): 
 	for n in _grid_container.get_children():
 		_grid_container.remove_child(n)
+		n.queue_free()
 
 func refresh_grid() -> void:
 	var current_size = _inventory.current_size
