@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cd2lqe5fro5on"]
+
+[ext_resource type="Script" uid="uid://7rrfeuhlgu4" path="res://scripts/interface/bar_layout.gd" id="1_yrq5x"]
+
+[node name="barLayout" type="HBoxContainer" unique_id=1657887018]
+script = ExtResource("1_yrq5x")
+
+[node name="label" type="Label" parent="." unique_id=565910934]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "PDV : "
+
+[node name="value" type="Label" parent="." unique_id=980270334]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+
+[node name="max" type="Label" parent="." unique_id=247385694]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
