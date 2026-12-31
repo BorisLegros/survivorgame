@@ -8,13 +8,15 @@ signal coin_changed(current, old)
 signal fire_rate_changed(current, old)
 signal speed_changed(current, old)
 signal xp_changed(current, old)
+signal lvl_changed(current, old)
 
 @export var FIRE_RATE : float = 1
 @export var SPEED : int = 400
 @export var MAX_HEALTH: int = 10
 @export var INITIAL_COIN: int = 1000
 @export var ITEM_IN_SHOP: int = 3
-@export var XP_AMOUNT: int = 0 
+@export var XP_AMOUNT: int = 0
+@export var LEVEL: int = 0
 
 var current_health: float = MAX_HEALTH:
 	set(new_):
@@ -50,6 +52,12 @@ var current_xp: int = XP_AMOUNT:
 	set(new_):
 		xp_changed.emit(new_, current_xp)
 		current_xp = new_
+		update_level(new_)
+
+var current_lvl: int = LEVEL:
+	set(new_):
+		current_lvl = new_
+		lvl_changed.emit(new_, get_next_level_total_xp_amount())
 
 
 func improve_stat(target: String, value: float):
@@ -57,6 +65,7 @@ func improve_stat(target: String, value: float):
 
 func grab_coin(amount: int):
 	current_coin += amount
+	current_xp += amount
 	
 func spend_coin(amount: int) -> bool: 
 	if current_coin < amount:
@@ -72,3 +81,10 @@ func take_damage(amount: float):
 	if current_health <= 0:
 		player_died.emit()
 		
+func get_next_level_total_xp_amount()->int:
+	return current_lvl * 4 + 4
+	
+func update_level(xp_amount_: int):
+	var actual_lvl = xp_amount_ / 4
+	if current_lvl != actual_lvl:
+		current_lvl = actual_lvl

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dnd3jalm51gka"]
 
-[ext_resource type="Script" uid="uid://7rrfeuhlgu4" path="res://scripts/interface/bar_layout.gd" id="1_37p78"]
 [ext_resource type="Script" uid="uid://dn8rh1j6cv8vo" path="res://scripts/interface/hud_player.gd" id="1_64ctp"]
+[ext_resource type="PackedScene" uid="uid://cd2lqe5fro5on" path="res://scenes/bar_layout.tscn" id="2_5ysmq"]
 
 [node name="HUD" type="CanvasGroup" unique_id=807833063]
 process_mode = 1
@@ -13,38 +13,10 @@ offset_bottom = 50.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(10, 10)
 
-[node name="pdvLayout" type="HBoxContainer" parent="VBoxContainer" unique_id=280800416]
+[node name="pdvLayout" parent="VBoxContainer" unique_id=1657887018 instance=ExtResource("2_5ysmq")]
 unique_name_in_owner = true
 layout_mode = 2
-script = ExtResource("1_37p78")
 
-[node name="label" type="Label" parent="VBoxContainer/pdvLayout" unique_id=701206539]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "PDV : "
-
-[node name="value" type="Label" parent="VBoxContainer/pdvLayout" unique_id=1028471900]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-
-[node name="max" type="Label" parent="VBoxContainer/pdvLayout" unique_id=829342072]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-
-[node name="coinLayout" type="HBoxContainer" parent="VBoxContainer" unique_id=1422928197]
+[node name="coinLayout" parent="VBoxContainer" unique_id=1209444487 instance=ExtResource("2_5ysmq")]
 unique_name_in_owner = true
 layout_mode = 2
-script = ExtResource("1_37p78")
-
-[node name="label" type="Label" parent="VBoxContainer/coinLayout" unique_id=1953397684]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "PDV : "
-
-[node name="value" type="Label" parent="VBoxContainer/coinLayout" unique_id=1325707046]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-
-[node name="max" type="Label" parent="VBoxContainer/coinLayout" unique_id=695722005]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64

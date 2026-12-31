@@ -20,6 +20,7 @@ func _ready() -> void:
 	
 	# signal
 	player_stats.player_died.connect(_on_player_died)
+	player_stats.lvl_changed.connect(_on_player_level_up)
 	
 	_player.play()
 
@@ -38,3 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 # callback player_died
 func _on_player_died(): 
 	get_tree().paused = true
+	
+func _on_player_level_up(_new, _old):
+	_is_pause = true
+	get_tree().paused = _is_pause

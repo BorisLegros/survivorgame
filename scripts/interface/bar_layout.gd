@@ -50,6 +50,14 @@ func initiate_with_max(label: String, value: float, max: float, separator: Strin
 	_max = max
 	_separator = separator
 	 
+func initiate_only_max(max: float, separator: String = "/") -> void:
+	$label.set_process(false)
+	$value.set_process(false)
+	$max.set_process(true)
+	
+	_max = max
+	_separator = separator
+
 func on_value_changed(value_: float, old_: float) -> void:
 	_value = value_
 
